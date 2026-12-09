@@ -25,7 +25,7 @@ ENV PORT=80
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Configuración de Nginx con fallback SPA para React Router
-RUN printf 'server {\n\
+RUN mkdir -p /etc/nginx/templates && printf 'server {\n\
     listen ${PORT};\n\
     server_name _;\n\
     root /usr/share/nginx/html;\n\
