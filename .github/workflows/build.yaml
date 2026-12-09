@@ -79,21 +79,14 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Pull Vercel environment
-        run: |
-          if [ "${{ github.ref }}" = "refs/heads/main" ] && [ "${{ github.event_name }}" = "push" ]; then
-            vercel pull --yes --environment=green --token=${{ secrets.VERCEL_TOKEN }} || vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
-          else
-            vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
-          fi
+        run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy Green to Vercel
         id: deploy
         run: |
+          URL=$(vercel deploy --token=${{ secrets.VERCEL_TOKEN }})
           if [ "${{ github.ref }}" = "refs/heads/main" ] && [ "${{ github.event_name }}" = "push" ]; then
-            URL=$(vercel deploy --target=green --token=${{ secrets.VERCEL_TOKEN }} || vercel deploy --token=${{ secrets.VERCEL_TOKEN }})
             vercel alias set "$URL" preview-cafe.lyce.co --token=${{ secrets.VERCEL_TOKEN }}
-          else
-            URL=$(vercel deploy --token=${{ secrets.VERCEL_TOKEN }})
           fi
           echo "url=$URL" >> "$GITHUB_OUTPUT"
           echo "Green deployed to $URL"
