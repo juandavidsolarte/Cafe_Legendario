@@ -69,6 +69,7 @@ jobs:
           tags: cafe-legendario-frontend:${{ github.sha }}
           build-args: |
             VITE_API_URL=${{ secrets.VITE_API_URL }}
+            VITE_VISITS_API_URL=${{ secrets.VITE_VISITS_API_URL }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
