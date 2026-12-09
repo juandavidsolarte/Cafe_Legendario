@@ -1,8 +1,29 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { registerVisit } from '../services/visitService';
 import Logo from './Logo';
 import styles from './Footer.module.css';
 
 export default function Footer() {
+  const [visits, setVisits] = useState(null);
+  const hasRegistered = useRef(false);
+
+  useEffect(() => {
+    if (hasRegistered.current) return;
+    hasRegistered.current = true;
+
+    let active = true;
+    registerVisit().then((count) => {
+      if (active && typeof count === 'number') {
+        setVisits(count);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
@@ -18,7 +39,14 @@ export default function Footer() {
         </nav>
       </div>
       <p className={`container ${styles.legal}`}>
-        Proyecto académico, Desarrollo de Software II, Universidad del Valle, {new Date().getFullYear()}.
+        <span>
+          Proyecto académico, Desarrollo de Software II, Universidad del Valle, {new Date().getFullYear()}.
+        </span>
+        {visits !== null && (
+          <span className={styles.visits} data-testid="visit-counter">
+            Visitas registradas: {visits.toLocaleString('es-CO')}
+          </span>
+        )}
       </p>
     </footer>
   );
