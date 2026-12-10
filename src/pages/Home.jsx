@@ -28,7 +28,7 @@ export default function Home() {
         <div className={`container ${styles.heroCopy}`}>
           <h1>El café se aprende taza a taza.</h1>
           <p className="lead">
-            Historia, variedades, métodos y recetas para entender lo que hay detrás de cada sorbo.
+            Café de origen colombiano: historia, variedades, métodos y recetas para entender lo que hay detrás de cada sorbo.
           </p>
           <div className={styles.actions}>
             <Link to="/recetas" className="btn btn-primary">Ver el recetario</Link>
